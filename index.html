@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mohamed Naveen Shams — DevOps Engineer</title>
+<meta name="description" content="DevOps engineer and Linux administrator. AWS, Terraform, Docker and Kubernetes. RHCSA and CCNA certified.">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -275,7 +276,7 @@
   .tag.orange { background: rgba(251,146,60,0.08); color: #fb923c; border-color: rgba(251,146,60,0.2); }
 
   /* ── Projects ── */
-  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 1.5rem; }
 
   .project-card {
     background: var(--bg2);
@@ -412,9 +413,7 @@
   /* ── Contact ── */
   #contact { background: var(--bg2); }
 
-  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-
-  @media (max-width: 600px) { .contact-grid { grid-template-columns: 1fr; } }
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
 
   .contact-card {
     background: var(--bg3);
@@ -435,28 +434,6 @@
   .contact-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 2px; letter-spacing: 0.1em; }
   .contact-val { font-size: 0.9rem; font-weight: 600; }
 
-  /* ── Availability badge ── */
-  .avail {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: rgba(16,185,129,0.1);
-    border: 1px solid rgba(16,185,129,0.3);
-    border-radius: 99px;
-    padding: 6px 14px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent3);
-    margin-top: 2.5rem;
-  }
-
-  .avail-dot {
-    width: 7px; height: 7px;
-    border-radius: 50%;
-    background: var(--accent3);
-    animation: pulse 2s ease infinite;
-  }
-
   /* ── Footer ── */
   footer {
     text-align: center;
@@ -473,11 +450,6 @@
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.85); }
   }
 
   /* ── Pipeline diagram ── */
@@ -514,6 +486,18 @@
     transition: opacity 0.6s ease, transform 0.6s ease;
   }
   .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── Phones ── */
+  @media (max-width: 600px) {
+    nav { padding: 1rem 1.25rem; }
+    .nav-logo { display: none; }
+    .nav-links { width: 100%; gap: 0; justify-content: space-between; }
+    #hero { padding: 6rem 1.25rem 3rem; }
+    h1.hero-name { font-size: 10vw; }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2.5rem; }
+    .section-wrap { padding: 4rem 1.25rem; }
+    .project-card { padding: 1.5rem; }
+  }
 </style>
 </head>
 <body>
@@ -536,7 +520,7 @@
     <h1 class="hero-name">Mohamed<br>Naveen <span class="accent">Shams</span></h1>
     <p class="hero-title">Building <span class="hl">cloud-native</span> pipelines that ship faster, scale smarter.</p>
     <p class="hero-desc">
-      DevOps Engineer experienced in building production-grade AWS infrastructure with Terraform, containerizing applications with Docker & Kubernetes, and automating end-to-end CI/CD pipelines with GitHub Actions. RHCSA & CCNA certified. Immediately available for UAE opportunities.
+      I write AWS infrastructure as code with Terraform, run apps in Docker and Kubernetes, and automate tests and releases with GitHub Actions. I also build small tools for problems that other tools miss. RHCSA &amp; CCNA certified.
     </p>
     <div class="hero-btns">
       <a href="#projects" class="btn btn-primary">View Projects</a>
@@ -549,12 +533,12 @@
         <div class="stat-label">YEARS EXPERIENCE</div>
       </div>
       <div>
-        <div class="stat-val">25+</div>
-        <div class="stat-label">AWS RESOURCES DEPLOYED</div>
+        <div class="stat-val">35</div>
+        <div class="stat-label">AWS RESOURCES AS CODE</div>
       </div>
       <div>
-        <div class="stat-val">2</div>
-        <div class="stat-label">PRODUCTION PROJECTS</div>
+        <div class="stat-val">4</div>
+        <div class="stat-label">OPEN-SOURCE PROJECTS</div>
       </div>
       <div>
         <div class="stat-val">2</div>
@@ -620,7 +604,7 @@
 <section id="projects">
   <div class="section-wrap">
     <p class="section-label reveal">projects</p>
-    <h2 class="section-title reveal">Production Projects</h2>
+    <h2 class="section-title reveal">Selected Work</h2>
     <div class="pipeline reveal">
       <span class="pipe-step">Code</span>
       <span class="pipe-arrow">→</span>
@@ -638,40 +622,73 @@
 
       <div class="project-card">
         <div class="project-num">PROJECT_01</div>
-        <div class="project-title">Three-Tier Cloud Application</div>
-        <div class="project-sub">AWS & Terraform</div>
-        <div class="project-desc">Production-grade 3-tier web app on AWS with multi-AZ architecture, secure networking, load balancing, and RDS integration — all provisioned as code.</div>
+        <div class="project-title">Three-Tier Web App on AWS</div>
+        <div class="project-sub">AWS &amp; Terraform</div>
+        <div class="project-desc">A web page, an API and a database on AWS, each in its own layer. All of it is written as Terraform code.</div>
         <ul class="project-bullets">
-          <li>Custom VPC with public, private & DB subnets across 2 AZs</li>
-          <li>25+ AWS resources provisioned via modular Terraform</li>
-          <li>Flask backend in private subnet behind Application Load Balancer</li>
-          <li>RDS PostgreSQL with encryption, backups & subnet isolation</li>
-          <li>Least-privilege IAM — zero hardcoded credentials</li>
-          <li>GitHub Actions: tests + terraform plan on PRs, deploy on merge</li>
+          <li>Private network with public and private subnets across two zones</li>
+          <li>35 AWS resources in reusable Terraform modules</li>
+          <li>Each layer accepts app traffic only from the layer before it</li>
+          <li>PostgreSQL on RDS: encrypted, private, with 7 days of backups</li>
+          <li>No password in the code: AWS Secrets Manager keeps it</li>
+          <li>GitHub Actions tests the API and checks the Terraform; deploys are started by hand</li>
         </ul>
         <div class="project-stack">
-          <span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag green">Flask</span><span class="tag green">Docker</span><span class="tag purple">GitHub Actions</span><span class="tag orange">RDS</span>
+          <span class="tag">Terraform</span><span class="tag">AWS</span><span class="tag green">Flask</span><span class="tag orange">PostgreSQL</span><span class="tag purple">GitHub Actions</span>
         </div>
-        <a href="https://github.com/naveen-shams/Devops-project-1" target="_blank" class="project-link">View on GitHub →</a>
+        <a href="https://github.com/naveen-shams/aws-three-tier-terraform" target="_blank" class="project-link">View on GitHub →</a>
       </div>
 
       <div class="project-card">
         <div class="project-num">PROJECT_02</div>
-        <div class="project-title">Cloud-Native DevOps Pipeline</div>
-        <div class="project-sub">Flask API on AWS EKS</div>
-        <div class="project-desc">End-to-end DevOps pipeline: containerized Flask REST API deployed on Kubernetes with full CI/CD automation and live Prometheus + Grafana monitoring.</div>
+        <div class="project-title">From a Push to a Running Container</div>
+        <div class="project-sub">Flask, Docker &amp; Kubernetes</div>
+        <div class="project-desc">A small API and everything around it: tests, a container image, Kubernetes, and monitoring with alerts.</div>
         <ul class="project-bullets">
-          <li>Flask REST API with /metrics endpoint for Prometheus scraping</li>
-          <li>Docker image built & pushed to Docker Hub via GitHub Actions</li>
-          <li>AWS infrastructure (VPC, EC2, EKS) provisioned with Terraform</li>
-          <li>Kubernetes: 2 replicas + HPA scaling (2→6 pods at 60% CPU)</li>
-          <li>Prometheus alert rules: error rate, latency, uptime</li>
-          <li>Grafana dashboard: request rate, p95 latency, error %</li>
+          <li>Tests run first; the image is built only when they pass</li>
+          <li>Docker image published to GitHub Container Registry</li>
+          <li>Kubernetes keeps 2 copies running and grows to 6 at 60% CPU</li>
+          <li>Prometheus alerts on errors, slow answers and downtime</li>
+          <li>Grafana dashboard with request rate, p95 latency and errors</li>
+          <li>Terraform for the AWS network and server</li>
         </ul>
         <div class="project-stack">
-          <span class="tag green">Docker</span><span class="tag green">Kubernetes</span><span class="tag">AWS EKS</span><span class="tag purple">Terraform</span><span class="tag orange">Prometheus</span><span class="tag orange">Grafana</span>
+          <span class="tag green">Docker</span><span class="tag green">Kubernetes</span><span class="tag purple">Terraform</span><span class="tag orange">Prometheus</span><span class="tag orange">Grafana</span>
         </div>
-        <a href="https://github.com/naveen-shams/Devops-project-2" target="_blank" class="project-link">View on GitHub →</a>
+        <a href="https://github.com/naveen-shams/flask-k8s-pipeline" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">PROJECT_03</div>
+        <div class="project-title">BootCulprit</div>
+        <div class="project-sub">Rescue tool for Windows PCs that won't start</div>
+        <div class="project-desc">Finds the driver that is stopping Windows from starting and switches it off, so you can avoid a reinstall.</div>
+        <ul class="project-bullets">
+          <li>Every change can be undone</li>
+          <li>Saves OneDrive files that a normal copy can leave empty</li>
+          <li>One file, nothing to install</li>
+          <li>80 automatic tests on Windows 11</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag">Windows</span><span class="tag purple">PowerShell</span><span class="tag">Batch</span>
+        </div>
+        <a href="https://github.com/naveen-shams/bootculprit" target="_blank" class="project-link">View on GitHub →</a>
+      </div>
+
+      <div class="project-card">
+        <div class="project-num">PROJECT_04</div>
+        <div class="project-title">TrimLeak</div>
+        <div class="project-sub">Privacy check for videos</div>
+        <div class="project-desc">Some apps only hide the parts you trim from a video. TrimLeak finds that footage and saves a copy without it.</div>
+        <ul class="project-bullets">
+          <li>Runs in the browser; nothing is uploaded</li>
+          <li>Works offline</li>
+          <li>Every clean copy is checked again before you get it</li>
+        </ul>
+        <div class="project-stack">
+          <span class="tag green">JavaScript</span><span class="tag">Privacy</span><span class="tag">MP4</span>
+        </div>
+        <a href="https://github.com/naveen-shams/trimleak" target="_blank" class="project-link">View on GitHub →</a>
       </div>
 
     </div>
@@ -686,7 +703,7 @@
     <div class="timeline reveal">
       <div class="tl-item">
         <div class="tl-dot"></div>
-        <div class="tl-date">2024 — PRESENT</div>
+        <div class="tl-date">2024 — 2026</div>
         <div class="tl-role">IT Support Engineer</div>
         <div class="tl-company">Lulu Mantle Solutions</div>
         <ul class="tl-points">
@@ -751,15 +768,8 @@
   <div class="section-wrap">
     <p class="section-label reveal">contact</p>
     <h2 class="section-title reveal">Get In Touch</h2>
-    <p class="reveal" style="color:#94a3b8;margin-bottom:2rem;max-width:480px;">Open to full-time DevOps / Cloud Engineer roles in UAE. Visa sponsorship welcome. Available immediately.</p>
+    <p class="reveal" style="color:#94a3b8;margin-bottom:2rem;max-width:480px;">Open to DevOps and cloud engineer roles in the UAE. Email is the best way to reach me.</p>
     <div class="contact-grid reveal">
-      <a href="tel:+919961154010" class="contact-card">
-        <span class="contact-icon">📱</span>
-        <div>
-          <div class="contact-label">PHONE</div>
-          <div class="contact-val">+91 9961154010</div>
-        </div>
-      </a>
       <a href="mailto:naveenshams2002@gmail.com" class="contact-card">
         <span class="contact-icon">✉️</span>
         <div>
@@ -774,17 +784,13 @@
           <div class="contact-val">github.com/naveen-shams</div>
         </div>
       </a>
-      <a href="https://linkedin.com/in/naveen-shams" target="_blank" class="contact-card">
+      <a href="https://www.linkedin.com/in/contactmohammednaveenshams" target="_blank" class="contact-card">
         <span class="contact-icon">🔗</span>
         <div>
           <div class="contact-label">LINKEDIN</div>
-          <div class="contact-val">Naveen Shams</div>
+          <div class="contact-val">Mohamed Naveen Shams</div>
         </div>
       </a>
-    </div>
-    <div class="avail reveal">
-      <span class="avail-dot"></span>
-      Available immediately · Open to UAE visa sponsorship · Willing to relocate
     </div>
   </div>
 </section>
